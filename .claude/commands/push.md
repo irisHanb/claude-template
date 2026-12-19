@@ -3,7 +3,7 @@ description: 현재 브랜치의 변경을 commit한 뒤 원격에 push합니다
 allowed-tools:
   Bash(git add:*), Bash(git commit:*), Bash(git status:*), Bash(git diff:*),
   Bash(git branch --show-current), Bash(git log --oneline:*), Bash(git
-  remote:*), Bash(git push:*)
+  remote:*), Bash(git push:*), Bash(git rev-list:*)
 ---
 
 ## 현재 상태
@@ -14,7 +14,7 @@ allowed-tools:
 - 원격: !`git remote`
 - 변경 파일: !`git status --short -uall | head -50`
 - 변경 규모: !`git diff --stat HEAD 2>/dev/null | tail -20`
-- push 안 된 커밋: !`git log --oneline @{u}..HEAD 2>/dev/null | head -10`
+- push 안 된 커밋 수: !`git rev-list --count HEAD --not --remotes`
 - 최근 커밋 형식: !`git log --oneline -5 2>/dev/null`
 
 ## 할 일
@@ -30,7 +30,7 @@ allowed-tools:
    - 한 일은 한국어 한 줄, 50자 이내, 마침표 없이 씁니다. 본문과 Co-Authored-By
      줄은 붙이지 않습니다.
    - `git commit -m "<메시지>"`를 실행합니다.
-3. 변경도 없고 "push 안 된 커밋"도 없으며 upstream이 있으면 "push할 커밋이
+3. 변경이 없고 "push 안 된 커밋 수"가 0이며 upstream이 있으면 "push할 커밋이
    없습니다."라고 출력하고 끝냅니다.
 4. push합니다.
    - upstream이 있으면 `git push`를 실행합니다.
@@ -38,6 +38,7 @@ allowed-tools:
 5. push가 rejected(non-fast-forward)로 실패하면 멈추고 오류 한 줄을 보고합니다.
    pull, rebase, force push는 하지 않습니다.
 6. 결과를 한 줄로 보고합니다: `<브랜치> -> <원격 브랜치> (<커밋 수>개)`
+   - 커밋 수는 "push 안 된 커밋 수"입니다. 2단계에서 커밋했으면 1을 더합니다. 다시 조회하지 않습니다.
 
 ## 토큰 절약 규칙
 
