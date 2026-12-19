@@ -12,7 +12,7 @@ allowed-tools:
 - upstream:
   !`git rev-parse --abbrev-ref --symbolic-full-name @{u} 2>/dev/null || echo "없음"`
 - 원격: !`git remote`
-- 변경 파일: !`git status --short`
+- 변경 파일: !`git status --short -uall | head -50`
 - 변경 규모: !`git diff --stat HEAD 2>/dev/null | tail -20`
 - push 안 된 커밋: !`git log --oneline @{u}..HEAD 2>/dev/null | head -10`
 - 최근 커밋 형식: !`git log --oneline -5 2>/dev/null`
@@ -22,6 +22,7 @@ allowed-tools:
 1. "원격"이 비어 있으면 "원격 저장소가 없습니다."라고 출력하고 끝냅니다.
 2. "변경 파일"이 있으면 commit합니다. 규칙은 `.claude/commands/commit.md`와
    같습니다.
+   - "변경 파일"이 50줄이면 목록이 잘렸을 수 있습니다. add하지 말고 멈춘 뒤 `.gitignore` 확인을 요청합니다.
    - `git add -A`를 실행합니다. `.env`, `*.pem`, `credentials*` 같은 비밀 파일이
      목록에 있으면 add하지 말고 멈춘 뒤 알립니다.
    - 메시지는 `<prefix>: <한 일>` 한 줄입니다. prefix는 `feat` `fix` `docs`

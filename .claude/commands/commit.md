@@ -6,13 +6,14 @@ allowed-tools: Bash(git add:*), Bash(git commit:*), Bash(git status:*), Bash(git
 ## 현재 상태
 
 - 브랜치: !`git branch --show-current`
-- 변경 파일: !`git status --short`
+- 변경 파일: !`git status --short -uall | head -50`
 - 변경 규모: !`git diff --stat HEAD 2>/dev/null | tail -20`
 - 최근 커밋 형식: !`git log --oneline -5 2>/dev/null`
 
 ## 할 일
 
 1. 위 "변경 파일"이 비어 있으면 "커밋할 변경이 없습니다."라고 출력하고 끝냅니다.
+   - "변경 파일"이 50줄이면 목록이 잘렸을 수 있습니다. add하지 말고 멈춘 뒤 `.gitignore` 확인을 요청합니다.
 2. `git add -A`를 실행합니다. `.env`, `*.pem`, `credentials*` 같은 비밀 파일이 목록에 있으면 add하지 말고 멈춘 뒤 알립니다.
 3. 파일 경로와 변경 규모만 보고 메시지를 정합니다. 형식은 `<prefix>: <한 일>` 한 줄입니다.
    - prefix: `feat` `fix` `docs` `debug` `db` `api` `test` `refactor` `chore` `style` 중 하나
