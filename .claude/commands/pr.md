@@ -5,7 +5,7 @@ allowed-tools:
   Skill(commit), Skill(push), Bash(git add:*), Bash(git commit:*), Bash(git
   status:*), Bash(git diff:*), Bash(git branch --show-current), Bash(git log
   --oneline:*), Bash(git remote:*), Bash(git push:*), Bash(gh pr view:*),
-  Bash(gh pr create:*), Bash(gh repo view:*)
+  Bash(gh pr create:*), Bash(gh repo view:*), Bash(git fetch:*)
 ---
 
 ## 현재 상태
@@ -31,7 +31,7 @@ allowed-tools:
    멈추면 여기서도 멈춥니다.
 4. "열린 PR"이 `OPEN`으로 시작하면 새로 만들지 않고 그 URL만 출력하고 끝냅니다.
 5. PR 내용을 정합니다.
-   - 커밋 목록: `git log --oneline origin/<base>..HEAD`를 한 번 실행합니다.
+   - 커밋 목록: `git fetch -q origin <base> && git log --oneline origin/<base>..HEAD`를 한 번 실행합니다. fetch는 원격에서 merge된 커밋이 목록에 섞이지 않게 합니다.
    - 제목: 커밋이 한 개면 그 메시지를 씁니다. 여러 개면 같은 `<prefix>: <한 일>`
      형식으로 한 줄로 요약합니다.
    - 본문: `## 변경 사항` 아래에 커밋 목록을 `- <메시지>` 형식으로 나열합니다.
